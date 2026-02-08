@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Game Đoán Số</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  margin-top: 50px;
+}
+
+input {
+  padding: 5px;
+  width: 100px;
+}
+
+button {
+  padding: 6px 12px;
+}
+
+#message {
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#count {
+  margin-top: 10px;
+}
+
+/* ===== Pháo hoa ===== */
+.fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: red;
+  border-radius: 50%;
+  animation: explode 1s ease-out infinite;
+}
+
+.firework:nth-child(1) { top: 40%; left: 50%; animation-delay: 0s; }
+.firework:nth-child(2) { top: 50%; left: 45%; animation-delay: 0.2s; }
+.firework:nth-child(3) { top: 45%; left: 55%; animation-delay: 0.4s; }
+
+@keyframes explode {
+  from {
+    transform: scale(0);
+    opacity: 1;
+  }
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h2>🎯 Game Đoán Số (1 – 100)</h2>
+
+<input type="number" id="guess" placeholder="Nhập số">
+<button onclick="checkNumber()">Đoán</button>
+
+<div id="message"></div>
+<div id="count">Số lần đoán: 0</div>
+
+<div class="fireworks" id="fireworks" style="display:none;">
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+</div>
+
+<script>
+const randomNumber = Math.floor(Math.random() * 100) + 1;
+let attempts = 0;
+
+function checkNumber() {
+  const input = document.getElementById("guess");
+  const value = Number(input.value);
+  const message = document.getElementById("message");
+
+  if (value < 1 || value > 100 || isNaN(value)) {
+    message.textContent = "⚠️ Vui lòng nhập số từ 1 đến 100!";
+    return;
+  }
+
+  attempts++;
+  document.getElementById("count").textContent =
+    "Số lần đoán: " + attempts;
+
+  if (value > randomNumber) {
+    message.textContent = "📉 Số bạn đoán quá cao!";
+  } else if (value < randomNumber) {
+    message.textContent = "📈 Số bạn đoán quá thấp!";
+  } else {
+    message.textContent = "🎉 Chính xác! Bạn đã đoán đúng!";
+    document.getElementById("fireworks").style.display = "block";
+  }
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
